@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+:root {
+    --CAPRI-pfp: url("https://collective.miltza.fyi/uploads/9c227831f90d55df/capripfp.png");
+    --CAPRI-theme-color: #00FF68;
+    --CAPRI-theme-color-secondary: #FF003E;
+    --CAPRI-theme-color-tertiary: #8A30FA;
+}
+#chat .msg[data-type="message"][data-from="CAPRI"] {
+    font-family: "Jost", sans-serif;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    border: 2px var(--CAPRI-theme-color-secondary) solid;
+    box-sizing: border-box;
+    margin-left: auto;
+    width: calc(100% - 90px);
+    isolation: isolate;
+    position: relative;
+    background-color: var(--dark-color);
+    filter: drop-shadow(4px 4px 0px var(--CAPRI-theme-color-tertiary));
+    z-index: 1;
+    .from {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 0;
+        margin: 8px 0 0 0.6em;
+        display: flex;
+        justify-content: left;
+        align-items: center;
+        height: 16px;
+        top: auto;
+        bottom: auto;
+        line-height: 0;
+        width: auto;
+        border: none;
+        overflow: visible;
+        z-index: 2;
+        .user {
+            border: none;
+            display: flex;
+            align-items: center;
+            padding: 0.8em 1.25em;
+            justify-content: center;
+            background: linear-gradient(60deg,rgba(0, 0, 0, 0) 20%, rgba(0, 255, 104, 1) 20%, rgba(0, 255, 104, 1) 80%, rgba(0, 255, 104, 0) 80%);
+            line-height: normal;
+            color: var(--dark-color) !important;
+        }
+        .user::before {
+            display: none;
+        }
+    }
+    .time {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+        margin: 8px 0 0 0px;
+        z-index: 2;
+    }
+    .content {
+        grid-column: 1 / -1;
+        grid-row: 1 / -1;
+        margin: 0;
+        padding: 28px 0 8px 12px;
+        box-sizing: border-box;
+        height: 100%;
+        width: 100%;
+        border: none;
+        color: var(--light-color) !important;
+        z-index: 1;
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        position: static;
+        &::after {
+            content: "";
+            flex: 1;
+            margin-top: -28px;
+            margin-bottom: -8px;
+            background: linear-gradient(45deg, var(--dark-color) 25%, var(--CAPRI-theme-color-secondary) 25%);
+        }
+    }
+    &.self {
+        .from {
+            padding: 0 0 0 12px;
+        }
+    }
+    &::before {
+        line-height: 0;
+        content: "";
+        display: block;
+        width: 64px !important;
+        height: 64px !important;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: -72px;
+        background: var(--CAPRI-pfp) var(--dark-color);
+        box-sizing: border-box;
+        background-size: cover;
+        background-position: center;
+        background-clip: padding-box;
+        border: 4px double var(--CAPRI-theme-color);
+        border-left-color: var(--CAPRI-theme-color-secondary);
+        border-right-color: var(--CAPRI-theme-color-secondary);
+        border-radius: 0;
+        margin: 0;
+        padding: 0;
+    }
+    &::after {
+        content: "";
+        display: block;
+        position: absolute;
+        top: calc(50% - 2px);
+        left: -1em;
+        width: 14px;
+        mask-image: none;
+        height: 1px;
+        background: black;
+        border: 3px solid var(--CAPRI-theme-color-secondary);
+        z-index: -2;
+    }
+}
+#chat .msg[data-from="CAPRI"].self {
+    margin-left: 12px;
+    margin-right: auto; 
+    width: calc(100% - 90px);
+    &::before {
+        right: -72px !important;
+        left: auto;
+    }
+    &::after {
+        right: -1em !important;
+        left: auto;
+    }
+    .from {
+        margin-left: 0px;
+    }
+    .time {
+        order: -1;
+    }
+}
+#chat .msg[data-type="message"][data-from="CAPRI"] + .msg[data-type="message"][data-from="CAPRI"] .from,
+#chat .msg[data-type="message"][data-from="CAPRI"] + .msg[data-type="message"][data-from="CAPRI"] .time,
+#chat .msg[data-type="message"][data-from="CAPRI"] + .msg[data-type="message"][data-from="CAPRI"]::before,
+#chat .msg[data-type="message"][data-from="CAPRI"] + .msg[data-type="message"][data-from="CAPRI"]::after {
+    display: none;
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+#chat .msg[data-type="message"][data-from="CAPRI"] + .msg[data-type="message"][data-from="CAPRI"] {
+    margin-top: 0.6em;
+    margin-left: 12px;
+    width: calc(100% - 20px);
+    .content {
+        padding: 0.6em;
+        &::after {
+            margin-top: -0.6em;
+            margin-bottom: -0.6em;
+            margin-right: -0.6em;
+        }
+    }
+}
