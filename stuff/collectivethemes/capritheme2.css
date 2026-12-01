@@ -20,9 +20,13 @@
     background-color: var(--dark-color);
     filter: drop-shadow(4px 4px 0px var(--CAPRI-theme-color-tertiary));
     z-index: 1;
+    .reply-context {
+        grid-row: 1;
+        grid-column: 1;
+    }
     .from {
         grid-column: 1;
-        grid-row: 1;
+        grid-row: 2;
         padding: 0;
         margin: 8px 0 0 0.6em;
         display: flex;
@@ -52,7 +56,7 @@
     }
     .time {
         grid-column: 2;
-        grid-row: 1;
+        grid-row: 2;
         text-align: left;
         margin: 8px 0 0 0px;
         z-index: 2;
@@ -68,16 +72,27 @@
         border: none;
         color: var(--light-color) !important;
         z-index: 1;
-        display: flex;
-        flex-direction: row;
-        align-items: stretch;
         position: static;
+        a {
+            color: var(--CAPRI-theme-color);
+        }
+        .reply-context {
+            color: var(--CAPRI-theme-color);
+            text-shadow: 0px 0px 8px var(--dark-color);
+        }
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            left: anchor(--inline-end right);
+            right: 0;
+            top: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, var(--dark-color) 25%, var(--CAPRI-theme-color-secondary) 25%);
+        }
         &::after {
             content: "";
-            flex: 1;
-            margin-top: -28px;
-            margin-bottom: -8px;
-            background: linear-gradient(45deg, var(--dark-color) 25%, var(--CAPRI-theme-color-secondary) 25%);
+            anchor-name: --inline-end;
         }
     }
     &.self {
